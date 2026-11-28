@@ -14,19 +14,25 @@ public enum Direccion {
         this.dy = dy;
     }
 
-    // Para que no se devuelva en 180° y se muerda sola
+    // Para que no se devuelva en 180 y se muerda sola
     public boolean esOpuesta(Direccion otra) {
-        if (otra == null) return false;
+        if (otra == null)
+            return false;
         return this.dx == -otra.dx && this.dy == -otra.dy;
     }
 
     public static Direccion desdeTecla(int keyCode) {
         switch (keyCode) {
-            case 38: return ARRIBA;
-            case 40: return ABAJO;
-            case 37: return IZQUIERDA;
-            case 39: return DERECHA;
-            default: return null;
+            case 38:
+                return ARRIBA;
+            case 40:
+                return ABAJO;
+            case 37:
+                return IZQUIERDA;
+            case 39:
+                return DERECHA;
+            default:
+                return null;
         }
     }
 }

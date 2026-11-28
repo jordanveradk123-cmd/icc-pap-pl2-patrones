@@ -1,57 +1,90 @@
 package icc.pap.u1.patrones.modelo;
 
-import java.awt.Point;
-import java.util.LinkedList;
+import java.util.ArrayList;
+
 import java.util.List;
 
+import icc.pap.u1.patrones.modelo.prototype.Comida;
+
 public class Serpiente {
-    private LinkedList<Point> cuerpo = new LinkedList<>();
-    private boolean debeCrecer = false;
+    // Cada parte del cuerpo es un [x, y]
+    private List<int[]> cuerpo;
+    private boolean crecer = false;
+    private String color = "verde";
 
     public Serpiente() {
-        // Empieza con 3 pedazos en el centro
-        cuerpo.add(new Point(10, 10));
-        cuerpo.add(new Point(9, 10));
-        cuerpo.add(new Point(8, 10));
+        cuerpo = new ArrayList<>();
+        cuerpo.add(new int[] { 10, 10 });
+        cuerpo.add(new int[] { 9, 10 });
+        cuerpo.add(new int[] { 8, 10 });
     }
 
-    public void mover(Direccion d) {
-        Point cabeza = cuerpo.getFirst();
-        Point nuevaCabeza = new Point(cabeza.x + d.dx, cabeza.y + d.dy);
-        cuerpo.addFirst(nuevaCabeza);
+    public void mover(Direccion direccion) {
+        int[] cabeza = getCabeza();
+        int nx = cabeza[0];
+        int ny = cabeza[1];
 
-        if (!debeCrecer) {
-            cuerpo.removeLast(); // si no comió, se le quita la cola
+        switch (direccion) {
+            case ARRIBA -> ny--;
+            case ABAJO -> ny++;
+            case IZQUIERDA -> nx--;
+            case DERECHA -> nx++;
         }
-        debeCrecer = false;
-    }
 
-    public void crecer() {
-        debeCrecer = true;
+        cuerpo.add(0, new int[] { nx, ny });
+        if (crecer) {
+            crecer = false;
+        } else {
+            cuerpo.remove(cuerpo.size() - 1);
+        }
     }
 
     public boolean come(Comida comida) {
-        return cuerpo.getFirst().equals(comida.getPosicion());
+        int[] cabeza = getCabeza();
+        return cabeza[0] == comida.getX() && cabeza[1] == comida.getY();
+    }
+
+    public void crecer() {
+        crecer = true;
     }
 
     public boolean choca() {
-        Point cabeza = cuerpo.getFirst();
-        // Choca con la pared - tablero de 30x30
-        if (cabeza.x < 0 || cabeza.x >= 30 || cabeza.y < 0 || cabeza.y >= 30) {
+        int[] cabeza = getCabeza();
+        // Choca con pared
+        if (cabeza[0] < 0 || cabeza[0] >= 20 || cabeza[1] < 0 || cabeza[1] >= 20) {
             return true;
         }
-        // Choca con su propio cuerpo
+        // Choca consigo misma
         for (int i = 1; i < cuerpo.size(); i++) {
-            if (cabeza.equals(cuerpo.get(i))) {
+            if (cabeza[0] == cuerpo.get(i)[0] && cabeza[1] == cuerpo.get(i)[1]) {
                 return true;
             }
         }
         return false;
     }
 
-    public List<Point> getCuerpo() {
+    public boolean ocupa(int x, int y) {
+        for (int[] parte : cuerpo) {
+            if (parte[0] == x && parte[1] == y) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int[] getCabeza() {
+        return cuerpo.get(0);
+    }
+
+    public List<int[]> getCuerpo() {
         return cuerpo;
     }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
 }
-
-
