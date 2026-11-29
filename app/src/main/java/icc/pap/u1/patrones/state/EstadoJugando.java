@@ -1,5 +1,5 @@
 package icc.pap.u1.patrones.state;
-
+import icc.pap.u1.patrones.juego.Partida;
 import icc.pap.u1.patrones.modelo.Direccion;
 
 public class EstadoJugando implements EstadoPartida {

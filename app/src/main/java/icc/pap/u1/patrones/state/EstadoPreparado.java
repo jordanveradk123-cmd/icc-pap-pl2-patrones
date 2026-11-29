@@ -1,11 +1,11 @@
 package icc.pap.u1.patrones.state;
-
+import icc.pap.u1.patrones.juego.Partida;
 import icc.pap.u1.patrones.modelo.Direccion;
 
 public class EstadoPreparado implements EstadoPartida {
+
     @Override
     public void iniciar(Partida p) {
-        p.resetear();
         p.setEstado(new EstadoJugando());
     }
 
