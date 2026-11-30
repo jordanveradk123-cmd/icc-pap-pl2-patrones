@@ -3,12 +3,20 @@
  */
 package icc.pap.u1.patrones;
 
+import javax.swing.SwingUtilities;
+
+import icc.pap.u1.patrones.juego.Partida;
+import icc.pap.u1.patrones.vista.VistaJuego;
+
 public class App {
     public String getGreeting() {
         return "Hello World!";
     }
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        SwingUtilities.invokeLater(() -> {
+            Partida partida = new Partida();
+            new VistaJuego(partida);
+        });
     }
 }

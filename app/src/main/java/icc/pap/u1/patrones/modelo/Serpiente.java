@@ -1,10 +1,7 @@
 package icc.pap.u1.patrones.modelo;
 
 import java.util.ArrayList;
-
 import java.util.List;
-
-import icc.pap.u1.patrones.modelo.prototype.Comida;
 
 public class Serpiente {
     // Cada parte del cuerpo es un [x, y]
@@ -17,6 +14,15 @@ public class Serpiente {
         cuerpo.add(new int[] { 10, 10 });
         cuerpo.add(new int[] { 9, 10 });
         cuerpo.add(new int[] { 8, 10 });
+    }
+
+    public void resetear() {
+        cuerpo.clear();
+        cuerpo.add(new int[] { 10, 10 });
+        cuerpo.add(new int[] { 9, 10 });
+        cuerpo.add(new int[] { 8, 10 });
+        crecer = false;
+        color = "verde";
     }
 
     public void mover(Direccion direccion) {
@@ -33,13 +39,15 @@ public class Serpiente {
 
         cuerpo.add(0, new int[] { nx, ny });
         if (crecer) {
-            crecer = false;
+            crecer = false; // NO quita cola = crece 1
         } else {
-            cuerpo.remove(cuerpo.size() - 1);
+            cuerpo.remove(cuerpo.size() - 1); // quita cola = mismo largo
         }
     }
 
     public boolean come(Comida comida) {
+        if (comida == null)
+            return false;
         int[] cabeza = getCabeza();
         return cabeza[0] == comida.getX() && cabeza[1] == comida.getY();
     }

@@ -1,5 +1,7 @@
 package icc.pap.u1.patrones.modelo;
 
+import java.awt.event.KeyEvent;
+
 public enum Direccion {
     ARRIBA(0, -1),
     ABAJO(0, 1),
@@ -22,17 +24,12 @@ public enum Direccion {
     }
 
     public static Direccion desdeTecla(int keyCode) {
-        switch (keyCode) {
-            case 38:
-                return ARRIBA;
-            case 40:
-                return ABAJO;
-            case 37:
-                return IZQUIERDA;
-            case 39:
-                return DERECHA;
-            default:
-                return null;
-        }
+        return switch (keyCode) {
+            case KeyEvent.VK_UP -> ARRIBA;
+            case KeyEvent.VK_DOWN -> ABAJO;
+            case KeyEvent.VK_LEFT -> IZQUIERDA;
+            case KeyEvent.VK_RIGHT -> DERECHA;
+            default -> null;
+        };
     }
 }

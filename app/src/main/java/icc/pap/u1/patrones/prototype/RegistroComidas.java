@@ -1,9 +1,10 @@
-package icc.pap.u1.patrones.patronadicional;
+package icc.pap.u1.patrones.prototype;
 
 import java.util.EnumMap;
 import java.util.Map;
+
+import icc.pap.u1.patrones.modelo.Comida;
 import icc.pap.u1.patrones.modelo.TipoComida;
-import icc.pap.u1.patrones.modelo.prototype.Comida;
 
 public class RegistroComidas {
     private final Map<TipoComida, Comida> prototipos = new EnumMap<>(TipoComida.class);

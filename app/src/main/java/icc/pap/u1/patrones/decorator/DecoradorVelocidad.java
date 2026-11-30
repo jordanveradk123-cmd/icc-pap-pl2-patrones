@@ -9,7 +9,7 @@ public class DecoradorVelocidad extends DecoradorReglas {
 
     @Override
     public int getIntervaloMs() {
-        return Math.max(60, envuelto.getIntervaloMs() - 70);
+        return Math.max(40, envuelto.getIntervaloMs() -100);
     }
 
     @Override

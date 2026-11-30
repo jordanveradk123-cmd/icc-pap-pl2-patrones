@@ -1,9 +1,10 @@
 package icc.pap.u1.patrones.decorator;
 
 import java.util.List;
+
+import icc.pap.u1.patrones.modelo.Comida;
 import icc.pap.u1.patrones.modelo.Direccion;
 import icc.pap.u1.patrones.modelo.Serpiente;
-import icc.pap.u1.patrones.modelo.prototype.Comida;
 
 public class SerpienteDecorador extends Serpiente {
     private Serpiente serpiente;

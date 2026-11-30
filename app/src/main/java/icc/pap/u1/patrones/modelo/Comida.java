@@ -1,16 +1,16 @@
-package icc.pap.u1.patrones.modelo.prototype;
-
-import icc.pap.u1.patrones.modelo.TipoComida;
+package icc.pap.u1.patrones.modelo;
 
 public class Comida implements Cloneable {
     private int x;
     private int y;
-    private int puntosBase;
-    private TipoComida tipo;
+    private final int puntosBase;
+    private final TipoComida tipo;
 
     public Comida(TipoComida tipo, int puntosBase) {
         this.tipo = tipo;
         this.puntosBase = puntosBase;
+        this.x = 0;
+        this.y = 0;
     }
 
     @Override
@@ -27,8 +27,19 @@ public class Comida implements Cloneable {
         this.y = y;
     }
 
-    public int getX() { return x; }
-    public int getY() { return y; }
-    public int getPuntosBase() { return puntosBase; }
-    public TipoComida getTipo() { return tipo; }
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public int getPuntosBase() {
+        return puntosBase;
+    }
+
+    public TipoComida getTipo() {
+        return tipo;
+    }
 }

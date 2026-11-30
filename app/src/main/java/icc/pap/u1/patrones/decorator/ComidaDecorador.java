@@ -1,45 +1,40 @@
 package icc.pap.u1.patrones.decorator;
 
-import icc.pap.u1.patrones.modelo.Serpiente;
-import icc.pap.u1.patrones.modelo.prototype.Comida;
+import icc.pap.u1.patrones.modelo.Comida;
 
 public class ComidaDecorador extends Comida {
-    private Comida comida;
+    private final Comida comida;
     private String colorActual = "rojo";
 
-    private String[] colores = { "rojo", "dorado", "celeste", "blanco", "morado", "rosado", "verde" };
+    private static final String[] COLORES = {
+            "rojo", "dorado", "celeste", "blanco", "morado", "rosado", "verde"
+    };
 
     public ComidaDecorador(Comida comida) {
-        super(comida.getPuntos(), comida.getColor());
+        super(comida.getTipo(), comida.getPuntosBase());
         this.comida = comida;
         this.setPosicion(comida.getX(), comida.getY());
     }
 
-    // Este método lo llama Partida cada que la serpiente come
+    // Lo único que agrega el decorador: el color
     public void actualizarColor(int totalComidas) {
-        int indice = (totalComidas / 25) % colores.length;
-        colorActual = colores[indice];
+        int indice = (totalComidas / 25) % COLORES.length;
+        colorActual = COLORES[indice];
     }
 
-    @Override
     public String getColor() {
         return colorActual;
     }
 
+    // El decorador también se puede clonar, y no pierde su color
     @Override
     public Comida clone() {
-        Comida clon = comida.clone();
-        ComidaDecorador decorado = new ComidaDecorador(clon);
-        decorado.colorActual = this.colorActual;
-        return decorado;
+        ComidaDecorador clon = new ComidaDecorador(comida.clone());
+        clon.colorActual = this.colorActual;
+        return clon;
     }
 
-    @Override
-    public void reposicionar(Serpiente serpiente) {
-        comida.reposicionar(serpiente);
-        this.setPosicion(comida.getX(), comida.getY());
-    }
-
+    // Delegar siempre a la comida real, no duplicar estado
     @Override
     public int getX() {
         return comida.getX();
@@ -51,7 +46,7 @@ public class ComidaDecorador extends Comida {
     }
 
     @Override
-    public int getPuntos() {
-        return comida.getPuntos();
+    public int getPuntosBase() {
+        return comida.getPuntosBase();
     }
 }
