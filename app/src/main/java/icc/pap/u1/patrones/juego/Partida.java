@@ -39,7 +39,7 @@ public class Partida {
         resetear();
     }
 
-    // --- Observer ---
+    //  Observer 
     public void agregarObservador(ObserverPartida o) {
         observadores.add(o);
     }
@@ -64,7 +64,7 @@ public class Partida {
             o.onJuegoTerminado(puntaje);
     }
 
-    // --- State: delegar ---
+    //  State delegar 
     public void iniciar() {
         estado.iniciar(this);
         avisarEstado();
@@ -98,7 +98,7 @@ public class Partida {
         this.estado = e;
     }
 
-    // --- Lógica que llama EstadoJugando ---
+    //  Logica que llama EstadoJugando 
     public void avanzar() {
         serpiente.mover(getDireccion());
         if (serpiente.choca()) {
@@ -110,8 +110,7 @@ public class Partida {
         if (serpiente.come(comida)) {
             int pts = reglas.calcularPuntos(comida.getPuntosBase());
             puntaje += pts;
-            serpiente.crecer(); // <--- ESTA ES LA QUE TE FALTABA PARA QUE CREZCA
-            serpienteDecorada.come(comida); // para que cambie de color cada 25
+            serpiente.crecer(); 
             avisarPuntaje();
             avisarComida(comida.getTipo(), pts);
             aplicarEfecto(comida.getTipo());
@@ -136,7 +135,7 @@ public class Partida {
         generarComidaAleatoria();
     }
 
-    // --- Prototype + Decorator para la comida ---
+    // Prototype y el decorator para la comida 
     public void colocarComida(TipoComida tipo, int x, int y) {
         Comida base = registro.crearComida(tipo, x, y);
         comida = new ComidaDecorador(base);
@@ -153,7 +152,7 @@ public class Partida {
         colocarComida(t, x, y);
     }
 
-    // --- Getters que usa la vista ---
+    // Getters que usa la vista 
     public Serpiente getSerpiente() {
         return serpiente;
     }

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Serpiente {
-    // Cada parte del cuerpo es un [x, y]
+    // Cada parte del cuerpo es un x, y
     private List<int[]> cuerpo;
     private boolean crecer = false;
     private String color = "verde";
@@ -39,9 +39,9 @@ public class Serpiente {
 
         cuerpo.add(0, new int[] { nx, ny });
         if (crecer) {
-            crecer = false; // NO quita cola = crece 1
+            crecer = false; // No quita cola si no que crece en 1
         } else {
-            cuerpo.remove(cuerpo.size() - 1); // quita cola = mismo largo
+            cuerpo.remove(cuerpo.size() - 1); // quita cola quedando el mismo largo y se mueve
         }
     }
 

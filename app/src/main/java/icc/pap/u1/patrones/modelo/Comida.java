@@ -12,7 +12,7 @@ public class Comida implements Cloneable {
         this.x = 0;
         this.y = 0;
     }
-
+    //  Prototype
     @Override
     public Comida clone() {
         try {

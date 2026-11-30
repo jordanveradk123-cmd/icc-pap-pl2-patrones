@@ -28,7 +28,7 @@ public class VistaJuego extends JFrame implements ObserverPartida {
     private final JTextField txtX = new JTextField("8", 3);
     private final JTextField txtY = new JTextField("4", 3);
 
-    // --- Colores pro ---
+    // Colores pro
     private final Color FONDO = new Color(17, 24, 39);
     private final Color PANEL = new Color(31, 41, 55);
     private final Color TABLERO_A = new Color(22, 32, 48);
@@ -45,7 +45,7 @@ public class VistaJuego extends JFrame implements ObserverPartida {
         getContentPane().setBackground(FONDO);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-        // ---------- TOP ----------
+        // TOP
         JPanel top = new JPanel(new BorderLayout(12, 0));
         top.setBackground(FONDO);
         top.setBorder(BorderFactory.createEmptyBorder(14, 16, 12, 16));
@@ -71,7 +71,7 @@ public class VistaJuego extends JFrame implements ObserverPartida {
         top.add(lblPuntaje, BorderLayout.EAST);
         add(top, BorderLayout.NORTH);
 
-        // ---------- CENTRO: TABLERO ----------
+        // CENTRO TABLERO 
         tablero = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -88,7 +88,7 @@ public class VistaJuego extends JFrame implements ObserverPartida {
         centro.add(tablero);
         add(centro, BorderLayout.CENTER);
 
-        // ---------- DERECHA - SIN CONTROLES, EFECTOS MEJORADO ----------
+        // DERECHA 
         JPanel derecha = new JPanel();
         derecha.setLayout(new BoxLayout(derecha, BoxLayout.Y_AXIS));
         derecha.setBackground(FONDO);
@@ -97,7 +97,7 @@ public class VistaJuego extends JFrame implements ObserverPartida {
         derecha.setMinimumSize(new Dimension(300, 0));
         derecha.setMaximumSize(new Dimension(300, Integer.MAX_VALUE));
 
-        // Efectos como píldoras - ya no se cortan
+        // Efectos como pildoras
         JPanel pEfectos = panelTitulo("Efectos activos");
         pEfectos.setMaximumSize(new Dimension(300, 160));
         pEfectos.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -125,7 +125,7 @@ public class VistaJuego extends JFrame implements ObserverPartida {
 
         add(derecha, BorderLayout.EAST);
 
-        // ---------- ABAJO ----------
+        // ABAJO
         JPanel abajo = new JPanel(new BorderLayout());
         abajo.setBackground(PANEL);
         abajo.setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
@@ -171,7 +171,7 @@ public class VistaJuego extends JFrame implements ObserverPartida {
 
         configurarTeclado();
 
-        // --- ARREGLO VELOCIDAD: actualiza delay en cada tick ---
+        // Arreglo de velocidad
         timer = new Timer(160, e -> {
             partida.tick();
             ((Timer) e.getSource()).setDelay(partida.getIntervaloMs());
@@ -180,13 +180,13 @@ public class VistaJuego extends JFrame implements ObserverPartida {
         });
 
         pack();
-        setMinimumSize(new Dimension(1050, 780)); // <-- CAMBIA AQUÍ
+        setMinimumSize(new Dimension(1050, 780)); 
         setSize(1050, 780);
         setLocationRelativeTo(null);
         setVisible(true);
     }
 
-    // ---------- DIBUJAR ----------
+    //  DIBUJAR 
     private void dibujarTablero(Graphics2D g) {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         int cell = 28;
@@ -371,7 +371,7 @@ public class VistaJuego extends JFrame implements ObserverPartida {
         JOptionPane.showMessageDialog(this, "Game Over! Puntaje: " + p);
     }
 
-    // ---------- HELPERS UI ----------
+   
     private JPanel panelTitulo(String t) {
         JPanel p = new JPanel();
         p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
@@ -385,7 +385,7 @@ public class VistaJuego extends JFrame implements ObserverPartida {
         return p;
     }
 
-    // Píldora de efecto - no se corta porque tiene ancho fijo
+    // Pildora de efecto no se corta porque tiene ancho fijo
     private JPanel crearPill(JLabel label, Color color) {
         JPanel pill = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
         pill.setBackground(new Color(55, 65, 81));

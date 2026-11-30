@@ -4,16 +4,16 @@ import icc.pap.u1.patrones.modelo.Direccion;
 
 public class EstadoTerminado implements EstadoPartida {
     @Override
-    /* Inválida: hay que Reiniciar */
+    // Invalida hay que Reiniciar 
     public void iniciar(Partida p) {
     }
 
-    /* Inválida */
+    // Invalida 
     @Override
     public void pausar(Partida p) {
     }
 
-    /* Inválida */
+    // Invalida 
     @Override
     public void reanudar(Partida p) {
     }
@@ -24,12 +24,12 @@ public class EstadoTerminado implements EstadoPartida {
         p.setEstado(new EstadoPreparado());
     }
 
-    /* Bloqueado */
+    // Bloqueado
     @Override
     public void tick(Partida p) {
     }
 
-    /* Bloqueado */
+    // Bloqueado 
     @Override
     public void cambiarDireccion(Partida p, Direccion d) {
     }

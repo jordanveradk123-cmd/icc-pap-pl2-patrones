@@ -4,7 +4,7 @@ import icc.pap.u1.patrones.modelo.Direccion;
 
 public class EstadoJugando implements EstadoPartida {
 
-    /* Inválida ya está jugando */
+    // Invalida ya está jugando 
     @Override
     public void iniciar(Partida p) {
     }
@@ -32,7 +32,7 @@ public class EstadoJugando implements EstadoPartida {
 
     @Override
     public void cambiarDireccion(Partida p, Direccion d) {
-        // Evita reversa 180°: solo este estado lo sabe
+        // Evita reversa en 180 grados solo este estado lo sabe.
         if (!d.esOpuesta(p.getDireccion()))
             p.setDireccion(d);
     }

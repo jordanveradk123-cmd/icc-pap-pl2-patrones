@@ -1,5 +1,5 @@
 
-# 🐍 SnakeLab — Minijuego con patrones de diseño
+#  SnakeLab — Minijuego con patrones de diseño
 
 ## Integrantes
 
@@ -168,4 +168,14 @@ CA17. Ejecutar SnakeLab.jar desde terminal
 1. El patrón State permite organizar y controlar correctamente los estados y las transiciones de la partida.
 2. Decorator facilita incorporar y combinar efectos especiales sin modificar las reglas base del juego.
 3. Prototype permite crear alimentos mediante la clonación de prototipos, mejorando la reutilización del código.
+4. El patron Observer perimite que Partida avise cuando cambia el juego y VistaJuego se actualice sola, sin que Partida sepa quién la está viendo ni tenga que preguntar a cada rato.
+
+
+## 7. JAR ejecutable
+
+**Mínimo para ejecutar:** Java 21
+
+### Ejecutar 
+```bash
+java -jar SnakeLab.jar
 

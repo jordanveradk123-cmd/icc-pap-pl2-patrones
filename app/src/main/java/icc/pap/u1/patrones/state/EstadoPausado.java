@@ -3,12 +3,12 @@ import icc.pap.u1.patrones.juego.Partida;
 import icc.pap.u1.patrones.modelo.Direccion;
 
 public class EstadoPausado implements EstadoPartida {
-    /* Inválida */
+    //Invalida 
     @Override
     public void iniciar(Partida p) {
     }
 
-    /* Invalida ya está pausado */
+    // Invalida ya esta pausado 
     @Override
     public void pausar(Partida p) {
     }
@@ -24,12 +24,12 @@ public class EstadoPausado implements EstadoPartida {
         p.setEstado(new EstadoPreparado());
     }
 
-    /* No avanza, se conserva posición */
+    //No avanza se conserva posición 
     @Override
     public void tick(Partida p) {
     }
 
-    /* Bloqueado */
+    // Bloqueado 
     @Override
     public void cambiarDireccion(Partida p, Direccion d) {
     }

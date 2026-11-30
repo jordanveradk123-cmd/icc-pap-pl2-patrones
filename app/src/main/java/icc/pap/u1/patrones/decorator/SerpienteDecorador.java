@@ -11,9 +11,6 @@ public class SerpienteDecorador extends Serpiente {
     private int comidas = 0;
     private String colorActual = "verde";
 
-    // Paleta que va rotando cada 25 comidas
-    private String[] colores = { "verde", "azul", "rojo", "amarillo", "morado", "rosado", "naranja" };
-
     public SerpienteDecorador(Serpiente serpiente) {
         this.serpiente = serpiente;
     }
@@ -23,11 +20,7 @@ public class SerpienteDecorador extends Serpiente {
         boolean comio = serpiente.come(comida);
         if (comio) {
             comidas++;
-            // Cada 25 comidas cambia de color
-            if (comidas % 25 == 0) {
-                int indice = (comidas / 25) % colores.length;
-                colorActual = colores[indice];
-            }
+
         }
         return comio;
     }

@@ -9,12 +9,12 @@ public class EstadoPreparado implements EstadoPartida {
         p.setEstado(new EstadoJugando());
     }
 
-    /* Inválida no hay nada que pausar */
+    //Invalida no hay nada que pausar 
     @Override
     public void pausar(Partida p) {
     }
 
-    /* Inválida */
+    /* Invalida */
     @Override
     public void reanudar(Partida p) {
     }
@@ -24,12 +24,12 @@ public class EstadoPreparado implements EstadoPartida {
         p.resetear();
     }
 
-    /* No avanza hasta Iniciar */
+    // No avanza hasta Iniciar 
     @Override
     public void tick(Partida p) {
     }
 
-    /* Inválida */
+    // Invalida 
     @Override
     public void cambiarDireccion(Partida p, Direccion d) {
     }
