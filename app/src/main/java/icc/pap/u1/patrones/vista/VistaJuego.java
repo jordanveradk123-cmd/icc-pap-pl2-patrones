@@ -80,6 +80,7 @@ public class VistaJuego extends JFrame implements ObserverPartida {
             }
         };
         tablero.setPreferredSize(new Dimension(560, 560));
+        tablero.setMinimumSize(new Dimension(560, 560));
         tablero.setBackground(TABLERO_A);
         tablero.setBorder(BorderFactory.createLineBorder(new Color(55, 65, 81), 2));
         JPanel centro = new JPanel(new GridBagLayout());
@@ -179,8 +180,8 @@ public class VistaJuego extends JFrame implements ObserverPartida {
         });
 
         pack();
-        setMinimumSize(new Dimension(1000, 720));
-        setSize(1000, 720);
+        setMinimumSize(new Dimension(1050, 780)); // <-- CAMBIA AQUÍ
+        setSize(1050, 780);
         setLocationRelativeTo(null);
         setVisible(true);
     }
